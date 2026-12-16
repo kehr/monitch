@@ -1,0 +1,2 @@
+MONITCH_ENVIRONMENT = staging
+#include? "Local.xcconfig"

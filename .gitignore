@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+dist/
+DerivedData/
+.agents/worktrees/
+*.xcuserstate
+xcuserdata/
+.env
+.env.local
+Config/Local.xcconfig
+__pycache__/
+*.pyc
