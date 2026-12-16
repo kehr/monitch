@@ -1,6 +1,6 @@
 MONITCH_CONFIGURATION ?= Debug
 
-.PHONY: lint test generate build dev probe package clean check
+.PHONY: lint test generate build dev probe package docs-assets clean check
 lint:
 	xcrun swift-format lint --strict --recursive Package.swift Sources App Tests
 	bash scripts/check-tracked-artifacts.sh
@@ -20,6 +20,10 @@ probe:
 package: build
 	mkdir -p dist
 	ditto -c -k --sequesterRsrc --keepParent build/DerivedData/Build/Products/$(MONITCH_CONFIGURATION)/Monitch.app dist/Monitch.zip
+docs-assets:
+	mkdir -p docs/assets
+	cp App/Resources/Assets.xcassets/AppIcon.appiconset/icon_512.png docs/assets/monitch-icon.png
+	swift scripts/generate-readme-animation.swift docs/assets/monitch-preview.gif
 check: lint test build
 clean:
 	rm -rf build dist .build

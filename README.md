@@ -1,10 +1,45 @@
+<div align="center">
+  <img src="docs/assets/monitch-icon.png" width="128" alt="Monitch app icon">
+</div>
+
 # Monitch
 
 [![Check](https://github.com/kehr/monitch/actions/workflows/check.yml/badge.svg)](https://github.com/kehr/monitch/actions/workflows/check.yml)
 
 Monitch is a native Swift menu bar app for switching external display inputs on macOS. The name combines **monitor** and **switch**.
 
+<div align="center">
+  <img src="docs/assets/monitch-preview.gif" width="880" alt="Animated preview of Monitch switching a display between USB-C and HDMI sources on macOS">
+</div>
+
 Monitch uses DDC/CI to switch inputs such as USB-C and HDMI without keeping BetterDisplay running or relying on an external `m1ddc` process.
+
+## How Monitch works
+
+```mermaid
+flowchart LR
+    user(["User"]) --> action["Menu choice<br>Settings edit<br>Global shortcut"]
+    events["Display changes<br>System wake<br>5-second refresh"] --> store
+    action --> store
+
+    subgraph app["Monitch"]
+        store["DisplayStore<br>State orchestration<br>Busy and confirmation state"]
+        settings[("UserDefaults<br>Local display and shortcut settings")]
+        backend["NativeDisplayBackend<br>Display scan<br>Input selection"]
+        core["MonitchCore<br>EDID identity<br>DDC protocol parsing<br>Model profiles"]
+    end
+
+    store --> backend
+    store --> settings
+    backend --> core
+    backend --> io["Apple Silicon IOAVService<br>Private IOKit interface"]
+    io --> ddc["I2C / DDC/CI<br>VCP input control 0x60"]
+    ddc --> display["External display"]
+    display -- "Current-input read-back" --> io
+    backend -- "Display snapshot" --> store
+```
+
+After a switch request, Monitch waits for the display to resynchronize, scans again, and reads VCP input `0x60` back before marking the change as confirmed. This is why a physical input change can briefly show a black screen.
 
 ## Features
 
@@ -93,6 +128,7 @@ make test
 make build
 make dev
 make package MONITCH_CONFIGURATION=Release
+make docs-assets
 make clean
 ```
 
@@ -132,7 +168,9 @@ Set `MONITCH_DDC_TRACE=1 swift run MonitchProbe list` to inspect raw packets whe
 | `Sources/MonitchProbe/` | Native diagnostics entry point |
 | `Tests/MonitchCoreTests/` | Protocol and device identity tests |
 | `Config/` | Build configurations |
+| `docs/assets/` | README icon and animated preview |
 | `docs/features/` | Feature records in Chinese |
+| `scripts/` | Repository maintenance and asset scripts |
 | `docs/standards/` | Engineering standards in English |
 
 ## Community, security, and license
