@@ -1,5 +1,7 @@
 # Monitch
 
+[![Check](https://github.com/kehr/monitch/actions/workflows/check.yml/badge.svg)](https://github.com/kehr/monitch/actions/workflows/check.yml)
+
 Monitch is a native Swift menu bar app for switching external display inputs on macOS. The name combines **monitor** and **switch**.
 
 Monitch uses DDC/CI to switch inputs such as USB-C and HDMI without keeping BetterDisplay running or relying on an external `m1ddc` process.
@@ -29,6 +31,10 @@ Built-in displays do not participate in input switching. Virtual displays, AirPl
 ## Build and use
 
 Install Xcode with a Swift 6 toolchain and XcodeGen, then run:
+
+```sh
+brew install xcodegen
+```
 
 ```sh
 make build
@@ -130,6 +136,8 @@ Set `MONITCH_DDC_TRACE=1 swift run MonitchProbe list` to inspect raw packets whe
 | `docs/standards/` | Engineering standards in English |
 
 ## Community, security, and license
+
+Use [GitHub Discussions](https://github.com/kehr/monitch/discussions) for questions and setup help. Use the issue templates for bugs, display compatibility reports, and feature requests. Packaging and release downloads are available from [GitHub Releases](https://github.com/kehr/monitch/releases).
 
 See [contributing guidance](CONTRIBUTING.md), [engineering standards](docs/standards/README.md), [security reporting](SECURITY.md), the [Code of Conduct](CODE_OF_CONDUCT.md), the [changelog](CHANGELOG.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
 

@@ -1,0 +1,61 @@
+name: Bug report
+description: Report behavior that differs from the documented app behavior.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove device serial numbers, complete EDID output, hostnames, personal paths, and unrelated logs before submitting.
+
+  - type: input
+    id: version
+    attributes:
+      label: Monitch version or commit
+      placeholder: 0.1.0 or commit SHA
+    validations:
+      required: true
+
+  - type: textarea
+    id: system
+    attributes:
+      label: System and display
+      description: Include the macOS version, Mac model, display model, connection type, and whether DDC/CI is enabled.
+      placeholder: |
+        macOS 14.5, Apple Silicon Mac
+        Display model, HDMI, DDC/CI enabled
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Settings.
+        2. Select input.
+        3. Press shortcut.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Relevant app state or diagnostics
+      description: Prefer redacted diagnostics output over screenshots.
+    validations:
+      required: false
